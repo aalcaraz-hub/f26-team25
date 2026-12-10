@@ -10,7 +10,8 @@
                 <p>Hair Color | Greensboro, NC</p>
             </div>
 
-    <form action="/review" method="POST">
+    <form action="/appointments/${appointmentId}/review" method="POST">
+
         <input type="hidden" name="customerId" value="${customerId}">
         <input type="hidden" name="appointmentId" value="${appointmentId}">
         

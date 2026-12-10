@@ -172,18 +172,22 @@ public class CustomerUIController {
         return "redirect:/profile";
     }
 
-    @GetMapping("/review")
-    public String showReviewPage(@RequestParam Long customerId, @RequestParam Long appointmentId, Model model){
-        model.addAttribute("customerId", customerId);
-        model.addAttribute("appointmentId", appointmentId);
+   @GetMapping("/appointments/{id}/review")
+    public String showReviewForm(@PathVariable Long id, Model model, HttpSession session) {
+        Long customerId = (Long) session.getAttribute("customerId");
+        if (customerId == null) {
+            return "redirect:/customers";
+        }
+        model.addAttribute("appointmentId", id);
+        model.addAttribute("reviewRequest", new ReviewRequest(0, ""));
         return "review";
     }
 
-    @PostMapping("/review")
-    public String submitReview(@RequestParam Long customerId, @RequestParam Long appointmentId, @RequestParam Integer rating, @RequestParam(required = false) String comments, RedirectAttributes redirectAttributes){
+    @PostMapping("/appointments/{id}/review")
+    public String submitReview(@PathVariable Long id, @RequestParam Long customerId, @RequestParam Integer rating, @RequestParam(required = false) String comments, RedirectAttributes redirectAttributes){
         ReviewRequest request = new ReviewRequest(rating, comments);
         try {
-            reviewService.create(customerId, appointmentId, request);
+            reviewService.create(customerId, id, request);
             redirectAttributes.addFlashAttribute("successMessage", "Your review has been submitted successfully!");
             return "redirect:/profile";
         } catch (RuntimeException e) {
