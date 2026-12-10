@@ -49,11 +49,6 @@
                                 <button class="save-button" type="submit">Cancel Appointment</button>
                             </form>
                         </#if>
-                        <#if appointment.status() == "COMPLETED">
-                            <a class="review-button" href="/">
-                                <button class="review-button" type="button">Leave a Review</button>
-                            </a>
-                        </#if>
                     </div>
                 </#list>
                 <#else>
@@ -63,14 +58,25 @@
 
         <section class="card">
             <h2>Past Appointments</h2>
-            <div class="appointment">
-                <h3>Heavenly Hair Studio</h3>
-                <p><strong>Service: </strong>Hair Color</p>
-                <p><strong>Date: </strong>September 19th, 2026</p>
-                <p><strong>Time: </strong>12:00 PM</p>
-                <p><strong>Location: </strong>Greensboro, NC</p>
-                <button class="review-button" onclick="window.location.href='review.html'">Leave a Review</button>
-            </div>
+            <#if appointments?? && appointments?has_content>
+                <#list appointments?filter(a -> a.status() == "COMPLETED") as appointment>
+                    <div class="appointment">
+                        <h3>${appointment.providerName()!''}</h3>
+                        <p><strong>Service: </strong>${appointment.beautyServiceName()!''}</p>
+                        <p><strong>Date: </strong>${appointment.startTime()?datetime("yyyy-MM-dd'T'HH:mm")?string("MMMM d, yyyy")}</p>
+                        <p><strong>Time: </strong>${appointment.startTime()?datetime("yyyy-MM-dd'T'HH:mm")?string("h:mm a")}</p>
+                        <p><strong>Status: </strong>${appointment.status()!''}</p>
+                        <p><strong>Location: </strong>${appointment.location()!''}</p>
+                        <#if appointment.status() == "COMPLETED">
+                            <form action="/appointments/${appointment.id()}/review" method="GET">
+                                <button class="save-button" type="submit">Leave a Review</button>
+                            </form>
+                        </#if>
+                    </div>
+                </#list>
+                <#else>
+                    <p>No past appointments.</p>
+            </#if>
         </section>
     </main>
 </@layout.page>

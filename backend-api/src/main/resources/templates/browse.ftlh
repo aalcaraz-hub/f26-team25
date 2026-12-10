@@ -38,7 +38,7 @@
             <div class="rating">★ ★ ★ ★ ☆  4.3</div>
             <p><strong>Services: </strong>Gel Manicures, Nail Extensions, Basic Pedicures, Deluxe Pedicures</p>
             <p><strong>Location: </strong>Greensboro, NC</p>
-            <button class="view-button"onclick="window.location.href='/provider-nails   '">View Profile</button>
+            <button class="view-button"onclick="window.location.href='/provider-nails'">View Profile</button>
             </div>
         </div>
         <div class="provider-card">
