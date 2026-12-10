@@ -12,12 +12,11 @@
 
 ## App Functions
 1. Customer (Alexis Alcaraz):
-    1. Create/modify customer profile - Customers can register an account by entering their full name, and phone number or email address. They can select the beauty services they are interested in such as manicures, hair, facials, waxing, lashes, etc. (Will provide filtered options based on customer selections.)
-    2. View available services - Customers can browse beauty professionals based on their specialization, services offered, budget, and experience. Will allow users to refine their search to find providers that match their preferences.
-    3. Subscribe to available services - Customers can sign up for bi-weekly, monthly, or quarterly services at a discounted rate. Customers will also be able to purchase value packages that bundle multiple services together. This is not required to use SalonSearcher, they are also allowed to make one-time bookings whenever they choose.
-    4. Write reviews for subscribed services - Any customer may log in and be able to leave a review from their account for a service that is in their history (to ensure reviews are verified), making it anonymous if they choose to do so. If subscribed to email or text notifications, after receiving a service, they will be sent a message asking if they would like to leave a review. They can then rate their provider 1-5 stars and optionally include a written comment or pictures.
-    5. Book appointments - Customers can view a selected provider's availability on a monthly calendar and choose an available date and time to book. If their desired time slot is unavailable, customers can join a waitlist and receive a notification if the requested time becomes available. Customers can also view their upcoming and previous appointments through their account dashboard.
-
+    1. Create/modify profile: As a customer, I want to create an account and be able to edit my profile, so that I can utilize salonSearcher.
+    2. Browse Beauty Providers: As a customer, I want to browse through providers, so that I can find one that offers the beauty services I'm looking for.
+    3. Book/Cancel Appointments: As a customer, I want to book an appointment, so that I can receive my desired services on an available time/date in my price range. As a customer, I want to be able to cancel my appointment, in the case that I no longer need/want the service I booked.
+    4. Leave a review: As a customer, I want to leave reviews on completed appointments, so that other customers can see my feedback and aid their decision in choosing a provider.
+    
 2. Provider (Jordan Nolte):
     1. Create an account: As a provider, I want to create an account, so that I can securely access the platform and manage my business.
     2. Create/modify profile: As a provider, I want to create and update my business profile, so that customers see accurate and up-to-date information about my business.
