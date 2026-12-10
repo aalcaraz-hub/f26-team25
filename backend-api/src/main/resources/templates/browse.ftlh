@@ -5,7 +5,7 @@
         <p>Browse providers and find the right service for you.</p>
     </section>
     <div class="filters">
-        <input type="text" placeholder="Search by service or provider">
+        <input type="text" id="providerSearch" placeholder="Search by provider">
         <select>
             <option>All Services</option>
             <option>Manicurists</option>
@@ -37,7 +37,7 @@
             <h2>Nail'd It Salon</h2>
             <div class="rating">★ ★ ★ ★ ☆  4.3</div>
             <p><strong>Services: </strong>Gel Manicures, Nail Extensions, Basic Pedicures, Deluxe Pedicures</p>
-            <p><strong>Location: </strong>Greensboro, NC</p>
+            <p><strong>Location: </strong>Winston-Salem, NC</p>
             <button class="view-button"onclick="window.location.href='/provider-nails'">View Profile</button>
             </div>
         </div>
@@ -51,5 +51,23 @@
             <button class="view-button"onclick="window.location.href='/provider-skin'">View Profile</button>
             </div>
         </div>
-    </section>
+        <script>
+            const searchInput = document.getElementById("providerSearch");
+            const searchButton = document.querySelector(".filter-button");
+            const providerCards = document.querySelectorAll(".provider-card");
+            function filterProviders() {
+                const searchText = searchInput.value.toLowerCase().trim();
+                providerCards.forEach(card => {
+                    const cardText = card.innerText.toLowerCase();
+                    if (cardText.includes(searchText)) {
+                        card.style.display = "";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            searchButton.addEventListener("click", filterProviders);
+            searchInput.addEventListener("input", filterProviders);
+        </script>
 </@layout.page>
